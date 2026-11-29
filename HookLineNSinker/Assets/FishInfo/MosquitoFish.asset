@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishInfo
   fishName: Mosquito Fish
   fishImage: {fileID: 378325333, guid: 162f4604db6f22e45965c2009de522de, type: 3}
-  weightText: 1lb
+  weightText: 'Weight : 1lb'
   description: Uses its Proboscis to stealthily feed off of larger fish.
