@@ -14273,10 +14273,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OpenSaysMe
   fishAnimPopup: {fileID: 6451234399514824283}
-  fishNameTEXT: {fileID: 0}
-  fishWeightTEXT: {fileID: 0}
-  fishFlavorTEXT: {fileID: 0}
-  fishImage: {fileID: 0}
+  fishNameTEXT: {fileID: 1806822700967855244}
+  fishWeightTEXT: {fileID: 6977454628992189191}
+  fishFlavorTEXT: {fileID: 557839523750838632}
+  fishImage: {fileID: 7948295740938243104}
 --- !u!1 &7351741949011156537
 GameObject:
   m_ObjectHideFlags: 0
