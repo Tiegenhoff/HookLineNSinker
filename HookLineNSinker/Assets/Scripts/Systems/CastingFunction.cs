@@ -171,14 +171,14 @@ namespace HookLineNSinker
                 Fishclass currentFish = fishEntry.Fish;
 
                 // Checks whether the fish belongs to the requested depth
-                if ((int)currentFish.fishingDepth != depth)
+                /*if ((int)currentFish.fishingDepth != depth)
                 {
                     // Prints a warning if the fish is assigned to the wrong depth
                     Debug.LogWarning("Fish depth does not match its assigned depth list.");
 
                     // Skips this fish and checks the next entry
                     continue;
-                }
+                }*/
 
                 // Checks whether the actual fishclass reference is missing
                 if (currentFish == null)

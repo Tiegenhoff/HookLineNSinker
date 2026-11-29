@@ -104,5 +104,39 @@ public class FishColorSwap : MonoBehaviour
         // Updates the Image reference
         targetImage = image;
     }
+
+
+    // extra testing
+    public void SetFishRarity(Fishclass fish)
+    {
+        if (fish == null || fish.type == null)
+        {
+            Debug.LogWarning("The fish or its rarity is missing.");
+            return;
+        }
+
+        switch (fish.type.gettitle())
+        {
+            case "Common":
+                ChangeColor(FishRarityColor.Common);
+                break;
+
+            case "Rare":
+                ChangeColor(FishRarityColor.Rare);
+                break;
+
+            case "Epic":
+                ChangeColor(FishRarityColor.Epic);
+                break;
+
+            case "Legendary":
+                ChangeColor(FishRarityColor.Legendary);
+                break;
+
+            default:
+                Debug.LogWarning("Unknown fish rarity: " + fish.type.gettitle());
+                break;
+        }
+    }
 }
 
