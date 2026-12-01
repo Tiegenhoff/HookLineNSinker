@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8691d14ff91f7544d90fd31d93ab39d8
+guid: 71134b835e28cdc4388d7aa55d8b11f9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1782611754638238316
-    second: UncommonBait1_0
+      213: -7492663943324555724
+    second: Lure6_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UncommonBait1_0
+      name: Lure6_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 96
+        height: 96
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c62e5a732fb1db810800000000000000
-      internalID: 1782611754638238316
+      spriteID: 43623c467d5b40890800000000000000
+      internalID: -7492663943324555724
       vertices: []
       indices: 
       edges: []

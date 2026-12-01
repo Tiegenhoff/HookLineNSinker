@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: de057160d12d0fb4fbee3b09d324c639
+guid: 0084676e257763d40a1f302d47a993ec
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1782611754638238316
-    second: UncommonBait1_0
+      213: -365288733754202852
+    second: UnCommonBait(Worm)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UncommonBait1_0
+      name: UnCommonBait(Worm)_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 96
+        height: 96
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c62e5a732fb1db810800000000000000
-      internalID: 1782611754638238316
+      spriteID: c15e02005db3eeaf0800000000000000
+      internalID: -365288733754202852
       vertices: []
       indices: 
       edges: []
