@@ -24,6 +24,7 @@ public class ShopUIController : MonoBehaviour
     public TMP_Text cartTotalText;
     public Button checkoutButton;
     private ShopItemDisplayData selectedItem;
+
     private readonly List<ShopItemDisplayData> cart = new List<ShopItemDisplayData>();
 
     [Header("Checkout Confirmation")]
@@ -31,7 +32,12 @@ public class ShopUIController : MonoBehaviour
     public TMP_Text confirmationText;
     public Button confirmPurchaseButton;
     public Button cancelPurchaseButton;
-
+    [Header("Currency")]
+    public PlayerCurrency playerCurrency;
+    [Header("Shop Message")]
+    public GameObject shopMessagePopup;
+    public TMP_Text messageText;
+    public Button messageOkayButton;
     private void Start()
     {
         foreach (ShopItemDisplayData item in items)
@@ -43,22 +49,15 @@ public class ShopUIController : MonoBehaviour
             Button itemButton = item.GetComponent<Button>();
 
             if (itemButton != null)
-            {
-                itemButton.onClick.AddListener(
-                    () => SelectItem(itemForButton)
-                );
-            }
+                itemButton.onClick.AddListener(() => SelectItem(itemForButton));
         }
-        cartActionButton.onClick.AddListener(
-            ToggleSelectedItemInCart
-        );
-        checkoutButton.onClick.AddListener(
-            OpenCheckoutConfirmation
-        );
-        cancelPurchaseButton.onClick.AddListener(
-            CloseCheckoutConfirmation
-        );
+        cartActionButton.onClick.AddListener(ToggleSelectedItemInCart);
+        checkoutButton.onClick.AddListener(OpenCheckoutConfirmation);
+        confirmPurchaseButton.onClick.AddListener(ConfirmPurchase);
+        cancelPurchaseButton.onClick.AddListener(CloseCheckoutConfirmation);
+        messageOkayButton.onClick.AddListener(CloseShopMessage);
         checkoutConfirmation.SetActive(false);
+        shopMessagePopup.SetActive(false);
         ClearSelectedItem();
         UpdateCartDisplay();
     }
@@ -82,14 +81,15 @@ public class ShopUIController : MonoBehaviour
             return;
         if (selectedItem.purchaseHandler.IsPurchased)
             return;
+
         if (cart.Contains(selectedItem))
-        {
+
             cart.Remove(selectedItem);
-        }
+
         else
-        {
+
             cart.Add(selectedItem);
-        }
+
         UpdateCartActionButton();
         UpdateCartDisplay();
     }
@@ -121,9 +121,9 @@ public class ShopUIController : MonoBehaviour
     {
         int total = 0;
         foreach (ShopItemDisplayData item in cart)
-        {
+
             total += item.price;
-        }
+
         cartItemCountText.text = "Cart: " + cart.Count + " items";
         cartTotalText.text = "Total: $" + total;
         checkoutButton.interactable = cart.Count > 0;
@@ -143,9 +143,9 @@ public class ShopUIController : MonoBehaviour
     {
         int total = 0;
         foreach (ShopItemDisplayData item in cart)
-        {
+
             total += item.price;
-        }
+
         return total;
     }
     private void OpenCheckoutConfirmation()
@@ -159,5 +159,26 @@ public class ShopUIController : MonoBehaviour
     private void CloseCheckoutConfirmation()
     {
         checkoutConfirmation.SetActive(false);
+    }
+    private void ConfirmPurchase()
+    {
+        int total = CalculateCartTotal();
+        if (!playerCurrency.TrySpend(total))
+        {
+            checkoutConfirmation.SetActive(false);
+            messageText.text = "Not enough money.";
+            shopMessagePopup.SetActive(true);
+            return;
+        }
+        foreach (ShopItemDisplayData item in cart)
+            item.purchaseHandler.BuyItem();
+        cart.Clear();
+        checkoutConfirmation.SetActive(false);
+        UpdateCartDisplay();
+        UpdateCartActionButton();
+    }
+    private void CloseShopMessage()
+    {
+        shopMessagePopup.SetActive(false);
     }
 }
