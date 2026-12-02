@@ -14,6 +14,8 @@ public class OpenSaysMe : MonoBehaviour
     public TextMeshProUGUI fishWeightTEXT;
     public TextMeshProUGUI fishFlavorTEXT;
     public Image fishImage;
+    [Tooltip("Optional color controller for a separate image on the catch popup.")]
+    public FishColorSwap rarityColor;
 
     public void OpenMe(GameObject fishGet)
     {
@@ -26,7 +28,10 @@ public class OpenSaysMe : MonoBehaviour
         fishNameTEXT.text = fishDetails.title;
         fishWeightTEXT.text = "Weight : " + fishDetails.weight.ToString() + " lb";
 
-        fishFlavorTEXT.text = flavor.fishFlavor;
+        fishFlavorTEXT.text = flavor != null ? flavor.fishFlavor : "";
+
+        if (rarityColor != null)
+            rarityColor.SetFishRarity(fishDetails);
         
         fishAnimPopup.SetActive(true);
     }

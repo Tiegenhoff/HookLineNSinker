@@ -1,7 +1,8 @@
 using UnityEngine;
 
 
-public class Rarity : MonoBehaviour
+[System.Serializable]
+public class Rarity
 {
     public string title;
     public float mutiplyer;

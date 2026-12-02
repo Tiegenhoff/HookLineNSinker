@@ -170,16 +170,6 @@ namespace HookLineNSinker
                 // Gets the actual fishclass component from the current fish entry
                 Fishclass currentFish = fishEntry.Fish;
 
-                // Checks whether the fish belongs to the requested depth
-                /*if ((int)currentFish.fishingDepth != depth)
-                {
-                    // Prints a warning if the fish is assigned to the wrong depth
-                    Debug.LogWarning("Fish depth does not match its assigned depth list.");
-
-                    // Skips this fish and checks the next entry
-                    continue;
-                }*/
-
                 // Checks whether the actual fishclass reference is missing
                 if (currentFish == null)
                 {
@@ -187,18 +177,7 @@ namespace HookLineNSinker
                     continue;
                 }
 
-                // Converts the requested casting depth into its corresponding tier
-                FishingDepth requestedTier = FishingDepthUtility.GetTierFromDepth(depth);
-
-                // Checks whether the fish is assigned to the requested depth tier
-                if (currentFish.fishingDepth != requestedTier)
-                {
-                    // Prints a warning when a fish is placed in the wrong depth group
-                    Debug.LogWarning("Fish " + currentFish.title + " is assigned to the wrong depth.");
-
-                    // Skips this fish and continues checking the remaining entries
-                    continue;
-                }
+                // The depth list is authoritative. A fish can appear in multiple tiers.
 
                 // Gets the catch rate from the current fish
                 float currentCatchRate = currentFish.getcatchrate();
@@ -281,6 +260,13 @@ namespace HookLineNSinker
 
             // Returns null because no matching depth group was found
             return null;
+        }
+
+        // Apply a changed depth to an active wait; a fish already biting is left alone.
+        public void UpdateCastingDepth(int depth)
+        {
+            if (castingCoroutine != null)
+                Cast(depth);
         }
 
         // Stops the current casting process when another script tell this object to stop casting

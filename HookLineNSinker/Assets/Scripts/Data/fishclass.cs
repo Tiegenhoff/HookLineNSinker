@@ -16,21 +16,15 @@ public class Fishclass : MonoBehaviour
     // Identifies the depth tier where this fish belongs
     public FishingDepth fishingDepth;
     
-    public Fishclass(string title, float catchrate, float weight,int money)
+    // Called once after a fish has been instantiated for a catch.
+    public void RollRarity()
     {
-        this.title = title;
-        this.catchrate = catchrate;
-        this.weight = weight;
-        this.money = money;
-        type = new Rarity("Common", 1.0f);
-        type = type.randomrarity();
+        type = new Rarity("Common", 1f).randomrarity();
     }
 
     public int getmoney()
     {
-        float newmoney = (money * type.getmutiplyer());
-        money=(int)newmoney;
-        return money;
+        return (int)(money * (type != null ? type.getmutiplyer() : 1f));
     }
     public string gettitle()
     {

@@ -114,6 +114,7 @@ public partial class FishingMinigame : MonoBehaviour
 
         // turn on the ui (still have to turn on specifc parts though
         minigameUI.SetActive(true);
+        sideBarUi.SetActive(false);
     }
 
 
@@ -167,7 +168,7 @@ public partial class FishingMinigame : MonoBehaviour
         float dur = 1;
         float timer = 0;
 
-        Vector3 start = currentFish.transform.position;
+        Vector3 start = currentFish.transform.localPosition;
         Vector3 end = Vector3.zero;
 
         while (timer < dur)

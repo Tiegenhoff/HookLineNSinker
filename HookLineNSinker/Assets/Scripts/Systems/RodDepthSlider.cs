@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using HookLineNSinker;
+using TMPro;
 
 // Controls the UI slider used to select the fishing depth
 public class RodDepthSlider : MonoBehaviour
@@ -13,6 +14,8 @@ public class RodDepthSlider : MonoBehaviour
 
     // Stores the currently selected depth tier
     private FishingDepth currentDepthTier;
+
+    public TextMeshProUGUI depthText;
 
     // Runs when the script becomes enabled
     private void OnEnable()
@@ -64,6 +67,9 @@ public class RodDepthSlider : MonoBehaviour
 
         // Updates the slider without triggering its value changed event
         depthSlider.SetValueWithoutNotify((int)currentDepthTier);
+
+        if (depthText != null)
+            depthText.text = currentDepth.ToString();
     }
 
     // Runs whenever the player changes the slider
@@ -74,6 +80,9 @@ public class RodDepthSlider : MonoBehaviour
 
         // Sends the selected tier to MainSystem
         mainSystem.SetFishingDepth(currentDepthTier);
+
+        if (depthText != null)
+            depthText.text = mainSystem.GetFishingDepth().ToString();
     }
 
     // Runs when the script is disabled or destroyed

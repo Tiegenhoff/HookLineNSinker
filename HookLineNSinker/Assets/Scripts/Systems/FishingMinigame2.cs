@@ -49,6 +49,7 @@ public partial class FishingMinigame : MonoBehaviour
         //inPlay = true; ex
         cfishClass = currentFish.GetComponent<Fishclass>();
         int stamMax = (int)(cfishClass.weight * 3);
+        height = 0; // Do not carry unfinished upward movement into the next catch.
         lineTension = 0; // breaks if it hits 10
         rodHandle.GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
         lives = 3;
@@ -110,7 +111,7 @@ public partial class FishingMinigame : MonoBehaviour
         // return to the surface
         StopCoroutine(cameraMoving);
         StartCoroutine(ReturnToSurface(.15f));
-
+        
         
         Destroy(currentFish);
     }
@@ -179,7 +180,7 @@ public partial class FishingMinigame : MonoBehaviour
         while (spinMeBaby)
         {
             pointerRot.transform.Rotate(0, 0, (pointerSpeed / slowSpeed) * Time.deltaTime);
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
                 spinMeBaby = false;
 
             yield return null;
@@ -328,6 +329,7 @@ public partial class FishingMinigame : MonoBehaviour
 
         // turn off fishing ui
         minigameUI.SetActive(false);
+        sideBarUi.SetActive(true);
     }
 
     float height;

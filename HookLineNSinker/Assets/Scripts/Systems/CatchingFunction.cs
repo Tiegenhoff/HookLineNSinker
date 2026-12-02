@@ -55,6 +55,9 @@ namespace HookLineNSinker
                 return false;
             }
 
+            // Each catch gets its own rarity before the minigame and popup use it.
+            fishData.RollRarity();
+
             // Sends the instantiated fish, its fish data, and the fishing depth to the minigame
             CatchMinigameFunction(fish, fishData, depth);
             return true;

@@ -1,14 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Stores the reusable colors used to represent fish rarities
-public enum FishRarityColor
-{
-    Common,
-    Rare,
-    Epic,
-    Legendary
-}
+using HookLineNSinker;
 
 // Controls the color of the UI Image attached to this GameObject
 public class FishColorSwap : MonoBehaviour

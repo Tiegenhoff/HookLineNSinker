@@ -1,5 +1,4 @@
 using HookLineNSinker;
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -79,6 +78,10 @@ public class MainSystem : MonoBehaviour
     {
         // Converts the selected tier into its actual casting depth
         depth = HookLineNSinker.FishingDepthUtility.GetDepthValue(selectedTier);
+
+        // Restart only an active casting wait, never an already-started catch.
+        if (castingFunction != null)
+            castingFunction.UpdateCastingDepth(depth);
 
         // Prints the selected depth so it can be checked in the Console
         Debug.Log("Fishing depth changed to: " + depth);
