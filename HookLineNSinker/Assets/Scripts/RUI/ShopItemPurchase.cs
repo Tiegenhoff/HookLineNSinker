@@ -8,6 +8,10 @@ public class ShopItemPurchase : MonoBehaviour
     public CanvasGroup shopItemCanvasGroup;
 
     private bool purchased = false;
+    public bool IsPurchased
+    {
+        get { return purchased; }
+    }
     // When the corresponding item in the shop menu is bought (pressed)
     // it sets that same item in the mod selection menu to active.
     // Essentially, the mod items are hidden, and buying them in the shop
