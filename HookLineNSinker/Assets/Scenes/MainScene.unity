@@ -4545,10 +4545,11 @@ MonoBehaviour:
   castingFunction: {fileID: 7280333177364309902}
   fishingMinigame: {fileID: 4419143998895994780}
   depth: -670
-  playerCurrency: {fileID: 0}
-  upgradeButtons: []
-  upgradeLabelTemplate: {fileID: 0}
-  rodUpgradeCosts: 4b00000096000000fa000000900100005802000052030000b0040000i
+  playerCurrency: {fileID: 810000000000000001}
+  upgradeButton: {fileID: 4768112526229199388}
+  upgradeCostText: {fileID: 810000000000000021}
+  rodColorSwap: {fileID: 810000000000000022}
+  rodUpgradeCosts: 4b00000096000000fa000000900100005802000052030000b0040000
   unlockedTier: 1
   rodUpgradeImage: {fileID: 0}
   rodTierColors:
@@ -6369,6 +6370,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3993527799286868554}
         m_TargetAssemblyTypeName: FishPopupController, Assembly-CSharp
         m_MethodName: ClosePopup
@@ -6799,6 +6812,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCurrency
   currentCurrency: 600
   currencyText: {fileID: 3872025034262884407}
+--- !u!114 &810000000000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6464405072713301663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8b32cd8050434588c8a3a48e70e0b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxVolumeSlider
+--- !u!114 &810000000000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4531279590392067196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8b32cd8050434588c8a3a48e70e0b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxVolumeSlider
 --- !u!1 &818882290081854622
 GameObject:
   m_ObjectHideFlags: 0
@@ -6981,9 +7018,9 @@ RectTransform:
   - {fileID: 4854541880137967121}
   m_Father: {fileID: 6602367609348129018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125.00001, y: -72}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &899208314113721234
@@ -7029,7 +7066,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7245149809336975784}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &924370244009987381
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7785,6 +7834,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3390398522676267580}
         m_TargetAssemblyTypeName: FishEncyclopediaController, Assembly-CSharp
         m_MethodName: PreviousFish
@@ -10453,6 +10514,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 5502372500839188290}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -10704,6 +10777,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3803991532767483015}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ResumeGame
@@ -10856,6 +10941,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 9203266887923281986}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -10912,6 +11009,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 9034211485478491930}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -11221,9 +11330,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: f248b44ddc928de46940780e5175657d, type: 3}
-  itemCategory: 0
+  itemCategory: 2
   biteWaitReduction: 0
-  purchase: {fileID: 0}
+  purchase: {fileID: 4452666741492794979}
 --- !u!1 &2232177754636640248
 GameObject:
   m_ObjectHideFlags: 0
@@ -11984,6 +12093,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 5313418164827387606}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: QuitGame
@@ -13650,7 +13771,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3138277334965969922}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!224 &3196904589268284302
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13854,9 +13987,9 @@ RectTransform:
   - {fileID: 6662120700948963385}
   m_Father: {fileID: 4461277607639536417}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 507, y: 193}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3319032821369934042
@@ -14916,9 +15049,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 3760ceb5b57bd984c8037e51057c096f, type: 3}
-  itemCategory: 0
-  biteWaitReduction: 0
-  purchase: {fileID: 0}
+  itemCategory: 1
+  biteWaitReduction: 0.1
+  purchase: {fileID: 8072079359587329202}
 --- !u!1 &3681901191936622389
 GameObject:
   m_ObjectHideFlags: 0
@@ -15458,7 +15591,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 17548287185835718}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &3895772992951924128
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15490,6 +15635,7 @@ GameObject:
   - component: {fileID: 7280333177364309901}
   - component: {fileID: 7280333177364309903}
   - component: {fileID: 810000000000000001}
+  - component: {fileID: 7280333177364309904}
   m_Layer: 0
   m_Name: MainSystem
   m_TagString: Untagged
@@ -15559,6 +15705,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3390398522676267580}
         m_TargetAssemblyTypeName: FishEncyclopediaController, Assembly-CSharp
         m_MethodName: NextFish
@@ -16130,6 +16288,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3390398522676267580}
         m_TargetAssemblyTypeName: FishEncyclopediaController, Assembly-CSharp
         m_MethodName: PreviousContentsPage
@@ -16244,6 +16414,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3409708665654591271}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: QuitGame
@@ -16492,6 +16674,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3803991532767483015}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ResumeGame
@@ -16939,7 +17133,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8509420864862519403}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4356033913848039037
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17180,6 +17386,7 @@ MonoBehaviour:
   currentDepth: 0
   ladAnimatior: {fileID: 4701851805694711347}
   catchButton: {fileID: 1452784604}
+  splooshSound: {fileID: 8300000, guid: 2ba53bb3abd65ac44936e79fd896a910, type: 3}
   osm: {fileID: 7280333177364309903}
   inPlay: 0
   checkObj: {fileID: 9210830874745230976}
@@ -17187,6 +17394,8 @@ MonoBehaviour:
   pointerRot: {fileID: 7714836090728875929}
   checkSize: {fileID: 8523653486444494317}
   pointerSpeed: 250
+  skillCheckSuccessSound: {fileID: 8300000, guid: c5a32b961f49eac40833b2815602561e, type: 3}
+  skillCheckFailureSound: {fileID: 8300000, guid: 877fc5e6eabf3f141844195a91229959, type: 3}
   lifeIndicator:
   - {fileID: 298460376}
   - {fileID: 48321620}
@@ -17469,6 +17678,7 @@ GameObject:
   - component: {fileID: 8940662678547378715}
   - component: {fileID: 2306809957574910921}
   - component: {fileID: 8808654335197120688}
+  - component: {fileID: 810000000000000022}
   m_Layer: 5
   m_Name: RodImage
   m_TagString: Untagged
@@ -17486,6 +17696,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2541675955959045582}
   - component: {fileID: 5394871685733396464}
+  - component: {fileID: 810000000000000012}
   m_Layer: 5
   m_Name: MasterVolume
   m_TagString: Untagged
@@ -18280,7 +18491,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1309540970666842008}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 81338377579373829}
+        m_TargetAssemblyTypeName: MainSystem, Assembly-CSharp
+        m_MethodName: UpgradeRod
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4790480340376653476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18567,7 +18802,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 810000000000000020}
   m_Father: {fileID: 593519453975300638}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -19377,6 +19613,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3390398522676267580}
         m_TargetAssemblyTypeName: FishEncyclopediaController, Assembly-CSharp
         m_MethodName: NextContentsPage
@@ -19609,6 +19857,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3092220707877541363}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -20676,6 +20936,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3803991532767483015}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ResumeGame
@@ -20955,7 +21227,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4298584948393773178}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &5592360963230830362
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21008,6 +21292,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2470322109296568225}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -21489,6 +21785,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3803991532767483015}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ResumeGame
@@ -21793,6 +22101,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3803991532767483015}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: OpenPauseMenu
@@ -22067,9 +22387,9 @@ RectTransform:
   - {fileID: 3817046285373579724}
   m_Father: {fileID: 5400678630695516676}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 105, y: -75}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &5963804466763057659
@@ -22767,6 +23087,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2508492219251124132}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -23218,6 +23550,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5279829693716738423}
   - component: {fileID: 4545643146641211668}
+  - component: {fileID: 810000000000000011}
   m_Layer: 5
   m_Name: MasterVolume
   m_TagString: Untagged
@@ -24148,7 +24481,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4819536623025977469}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6802501398737583037
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25167,7 +25512,7 @@ MonoBehaviour:
   modSelectionPanel: {fileID: 6950807580563958350}
   baitSlotIcon: {fileID: 199822515833941200}
   hookSlotIcon: {fileID: 4395512230234272728}
-  mainSystem: {fileID: 0}
+  mainSystem: {fileID: 81338377579373829}
 --- !u!224 &7078092758887310994
 RectTransform:
   m_ObjectHideFlags: 0
@@ -25710,6 +26055,18 @@ MonoBehaviour:
   fishImage: {fileID: 4883679275706170455}
   rarityColor: {fileID: 0}
   mSpawn: {fileID: 6168208501146784204}
+--- !u!114 &7280333177364309904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3912132788623565106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a51123190bf5b584b8165d93ec1b118f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySoundUI
 --- !u!224 &7285517010800541547
 RectTransform:
   m_ObjectHideFlags: 0
@@ -25774,6 +26131,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 2819564584820816721}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -26252,6 +26621,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 530213905}
         m_TargetAssemblyTypeName: StartMenuCameraPan, Assembly-CSharp
         m_MethodName: StartPan
@@ -26572,6 +26953,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 2819564584820816721}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -27014,7 +27407,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1710785408028874002}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7759397658507201217
 GameObject:
   m_ObjectHideFlags: 0
@@ -27507,9 +27912,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 0084676e257763d40a1f302d47a993ec, type: 3}
-  itemCategory: 0
-  biteWaitReduction: 0
-  purchase: {fileID: 0}
+  itemCategory: 1
+  biteWaitReduction: 0.2
+  purchase: {fileID: 5719112380069986951}
 --- !u!114 &7923650075087730022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27606,6 +28011,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 6262074198549352652}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -27801,9 +28218,9 @@ RectTransform:
   - {fileID: 1068073856910556406}
   m_Father: {fileID: 4811323279611561708}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -222, y: -331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7982162808994391311
@@ -28345,6 +28762,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 7280333177364309904}
+        m_TargetAssemblyTypeName: PlaySoundUI, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: dba3d1c8d4708014582c84d60ed05a4c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3390398522676267580}
         m_TargetAssemblyTypeName: FishEncyclopediaController, Assembly-CSharp
         m_MethodName: ShowContents
@@ -28727,9 +29156,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 3f9b380df11873249b12dc4f73b2a141, type: 3}
-  itemCategory: 0
+  itemCategory: 2
   biteWaitReduction: 0
-  purchase: {fileID: 0}
+  purchase: {fileID: 251979303431519009}
 --- !u!1 &8355443262247322267
 GameObject:
   m_ObjectHideFlags: 0
@@ -31023,3 +31452,157 @@ SceneRoots:
   - {fileID: 529343368}
   - {fileID: 530213906}
   - {fileID: 7280333177364309900}
+--- !u!1 &810000000000000019
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 810000000000000020}
+  - component: {fileID: 810000000000000023}
+  - component: {fileID: 810000000000000021}
+  m_Layer: 5
+  m_Name: UpgradeCostLabel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &810000000000000020
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810000000000000019}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4865748421978338558}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -8, y: -8}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &810000000000000023
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810000000000000019}
+  m_CullTransparentMesh: 1
+--- !u!114 &810000000000000021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810000000000000019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: $75
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 01102561718e8cc4ea7b92a056ce4060, type: 2}
+  m_sharedMaterial: {fileID: -2899141455161072416, guid: 01102561718e8cc4ea7b92a056ce4060, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4283387695
+  m_fontColor: {r: 0.1843137, g: 0.3098039, b: 0.3098039, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &810000000000000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4522272175087572516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d0b7d9f2b9e89a46bfdf6ca6c88aac8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishColorSwap
+  targetImage: {fileID: 8808654335197120688}
+  commonColor: {r: 1, g: 1, b: 1, a: 1}
+  rareColor: {r: 0, g: 0, b: 1, a: 1}
+  epicColor: {r: 1, g: 0, b: 1, a: 1}
+  legendaryColor: {r: 1, g: 1, b: 0, a: 1}

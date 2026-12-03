@@ -22,6 +22,9 @@ public partial class FishingMinigame : MonoBehaviour
     private int totalChecks;
     private bool noFailure = true;
     public float pointerSpeed = 200;
+    [Header("Skill check sounds")]
+    [SerializeField] private AudioClip skillCheckSuccessSound;
+    [SerializeField] private AudioClip skillCheckFailureSound;
     public GameObject[] lifeIndicator;
     private bool spinMeBaby = false;
     /* For lining up the rotation check the rotation vs slider amt
@@ -217,6 +220,8 @@ public partial class FishingMinigame : MonoBehaviour
         if (angleFromStart <= zoneWidth)
         {
             Debug.Log("Win");
+            SoundEffects.Play(skillCheckSuccessSound != null
+                ? skillCheckSuccessSound : Resources.Load<AudioClip>("Sounds/Win"));
             // Each rod tier pulls proportionally farther on a successful check.
             // Accumulate pending movement so a new success does not erase it.
             height += (noFailure ? 25f : 15f) * GetRodLevel();
@@ -230,6 +235,8 @@ public partial class FishingMinigame : MonoBehaviour
         else
         {
             Debug.Log("Lose");
+            SoundEffects.Play(skillCheckFailureSound != null
+                ? skillCheckFailureSound : Resources.Load<AudioClip>("Sounds/Fail"));
             noFailure = false;
             LifeChange(-1); //lives--;
             

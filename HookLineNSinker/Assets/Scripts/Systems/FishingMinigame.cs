@@ -34,6 +34,7 @@ public partial class FishingMinigame : MonoBehaviour
     private bool startAction = false;
     private bool waitingForCatch = false;
     public GameObject catchButton;
+    [SerializeField] private AudioClip splooshSound;
     public OpenSaysMe osm;
 
     /* Setup the fishing minigame
@@ -79,6 +80,7 @@ public partial class FishingMinigame : MonoBehaviour
         ladAnimatior.Play("ladBiteraFish");
 
         catchButton.SetActive(true);
+        SoundEffects.Play(splooshSound);
 
         while (!startAction)
         {
@@ -165,9 +167,8 @@ public partial class FishingMinigame : MonoBehaviour
         if (fishImage != null)
         {
             FishColorSwap shadow = currentFish.GetComponent<FishColorSwap>();
-            if (shadow == null) shadow = currentFish.AddComponent<FishColorSwap>();
-            shadow.SetTargetImage(fishImage);
-            shadow.ChangeColor(fishShadowColor);
+            if (shadow != null) shadow.ChangeColor(fishShadowColor);
+            else Debug.LogWarning("Caught fish is missing its FishColorSwap component.", currentFish);
         }
         else Debug.LogWarning("Caught fish is missing its UI Image; cannot tint its silhouette.");
         currentFish.transform.position += new Vector3(0, depth, 0); // the z is likely to change

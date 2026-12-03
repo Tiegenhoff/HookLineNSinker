@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4443001155470640231}
   - component: {fileID: 278584943049550983}
   - component: {fileID: -5222402800697185251}
+  - component: {fileID: 810000000000000024}
   m_Layer: 5
   m_Name: FishdogOBJ
   m_TagString: Untagged
@@ -111,3 +112,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishFlavor
   fishFlavor: A dog like fish. This energetic fish lives for the chase.
+
+--- !u!114 &810000000000000024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6922934557960299914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d0b7d9f2b9e89a46bfdf6ca6c88aac8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishColorSwap
+  targetImage: {fileID: 4443001155470640231}
+  commonColor: {r: 1, g: 1, b: 1, a: 1}
+  rareColor: {r: 0, g: 0, b: 1, a: 1}
+  epicColor: {r: 1, g: 0, b: 1, a: 1}
+  legendaryColor: {r: 1, g: 1, b: 0, a: 1}

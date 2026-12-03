@@ -18,12 +18,12 @@ public class MainSystem : MonoBehaviour
 
     [Header("Rod progression")]
     [SerializeField] private PlayerCurrency playerCurrency;
-    [SerializeField] private Button[] upgradeButtons;
-    [SerializeField] private TMP_Text upgradeLabelTemplate;
+    [SerializeField] private Button upgradeButton;
+    [SerializeField] private TMP_Text upgradeCostText;
+    [SerializeField] private FishColorSwap rodColorSwap;
     [SerializeField] private int[] rodUpgradeCosts = { 75, 150, 250, 400, 600, 850, 1200 };
     [SerializeField, Range(1, 8)] private int unlockedTier = 1;
     [Header("Rod upgrade colors")]
-    [SerializeField] private Image rodUpgradeImage;
     [SerializeField] private Color[] rodTierColors =
     {
         Color.white,
@@ -35,59 +35,17 @@ public class MainSystem : MonoBehaviour
         new Color(1f, .69f, .32f),
         new Color(1f, .88f, .38f)
     };
-    private FishColorSwap rodColorSwap;
-    private readonly List<TMP_Text> upgradeLabels = new List<TMP_Text>();
     public int UnlockedTier => unlockedTier;
     public float EquippedBaitWaitReduction { get; private set; }
     public event System.Action RodUpgraded;
 
     private void Awake()
     {
-        // Resolve the active RUI (1) explicitly, including its inactive panels.
-        GameObject rui = GameObject.Find("CanvasRUI (1)");
-        if (rui != null)
-        {
-            Transform rodPanel = rui.transform.Find("RodManagement");
-            Transform rodVisual = rodPanel != null ? rodPanel.Find("RodImage") : null;
-            if (rodUpgradeImage == null && rodVisual != null)
-                rodUpgradeImage = rodVisual.GetComponent<Image>();
-            Transform rodButton = rodPanel != null ? rodPanel.Find("UpgradeRodButton") : null;
-            Button button = rodButton != null ? rodButton.GetComponent<Button>() : null;
-            if (button != null) upgradeButtons = new[] { button };
-            if (upgradeLabelTemplate == null)
-            {
-                Transform currencyLabel = rui.transform.Find("SideUI/InfoPanelTop/Currency");
-                if (currencyLabel != null) upgradeLabelTemplate = currencyLabel.GetComponent<TMP_Text>();
-            }
-        }
         if (rodUpgradeCosts == null || rodUpgradeCosts.Length < 7)
             rodUpgradeCosts = new[] { 75, 150, 250, 400, 600, 850, 1200 };
         unlockedTier = Mathf.Clamp(PlayerPrefs.GetInt(RodTierKey, unlockedTier), 1, 8);
-        if (playerCurrency == null) playerCurrency = GetComponent<PlayerCurrency>();
         if (playerCurrency != null) playerCurrency.CurrencyChanged += RefreshUpgradeLabels;
-        if (upgradeButtons != null)
-        {
-            foreach (Button button in upgradeButtons)
-            {
-                if (button == null) continue;
-                button.onClick.AddListener(UpgradeRod);
-                if (upgradeLabelTemplate == null) continue;
-                TMP_Text label = Instantiate(upgradeLabelTemplate, button.transform);
-                label.gameObject.name = "UpgradeCostLabel";
-                label.gameObject.SetActive(true);
-                label.raycastTarget = false;
-                label.alignment = TextAlignmentOptions.Center;
-                label.enableAutoSizing = true;
-                label.fontSizeMin = 12;
-                label.fontSizeMax = 28;
-                RectTransform rect = label.rectTransform;
-                rect.anchorMin = Vector2.zero;
-                rect.anchorMax = Vector2.one;
-                rect.offsetMin = new Vector2(4, 4);
-                rect.offsetMax = new Vector2(-4, -4);
-                upgradeLabels.Add(label);
-            }
-        }
+        else Debug.LogWarning("MainSystem needs its PlayerCurrency reference assigned.", this);
         RefreshUpgradeLabels();
         ApplyRodColor();
     }
@@ -100,22 +58,13 @@ public class MainSystem : MonoBehaviour
 
     private void ApplyRodColor()
     {
-        if (rodUpgradeImage == null || rodTierColors == null || rodTierColors.Length == 0) return;
-        if (rodColorSwap == null)
-        {
-            rodColorSwap = rodUpgradeImage.GetComponent<FishColorSwap>();
-            if (rodColorSwap == null) rodColorSwap = rodUpgradeImage.gameObject.AddComponent<FishColorSwap>();
-        }
-        rodColorSwap.SetTargetImage(rodUpgradeImage);
+        if (rodColorSwap == null || rodTierColors == null || rodTierColors.Length == 0) return;
         rodColorSwap.ChangeColor(rodTierColors[Mathf.Clamp(unlockedTier - 1, 0, rodTierColors.Length - 1)]);
     }
 
     private void OnDestroy()
     {
         if (playerCurrency != null) playerCurrency.CurrencyChanged -= RefreshUpgradeLabels;
-        if (upgradeButtons != null)
-            foreach (Button button in upgradeButtons)
-                if (button != null) button.onClick.RemoveListener(UpgradeRod);
     }
 
     public void EquipBait(float reduction)
@@ -129,8 +78,7 @@ public class MainSystem : MonoBehaviour
             unlockedTier - 1 >= rodUpgradeCosts.Length) return;
         if (!playerCurrency.TrySpend(rodUpgradeCosts[unlockedTier - 1]))
         {
-            foreach (TMP_Text label in upgradeLabels)
-                if (label != null) label.text = "$" + rodUpgradeCosts[unlockedTier - 1];
+            if (upgradeCostText != null) upgradeCostText.text = "$" + rodUpgradeCosts[unlockedTier - 1];
             return;
         }
         unlockedTier++;
@@ -145,11 +93,8 @@ public class MainSystem : MonoBehaviour
     {
         bool maxed = unlockedTier >= 8 || rodUpgradeCosts == null || unlockedTier - 1 >= rodUpgradeCosts.Length;
         int cost = maxed ? 0 : rodUpgradeCosts[unlockedTier - 1];
-        foreach (TMP_Text label in upgradeLabels)
-            if (label != null) label.text = maxed ? "" : "$" + cost;
-        if (upgradeButtons != null)
-            foreach (Button button in upgradeButtons)
-                if (button != null) button.interactable = !maxed && playerCurrency != null;
+        if (upgradeCostText != null) upgradeCostText.text = maxed ? "" : "$" + cost;
+        if (upgradeButton != null) upgradeButton.interactable = !maxed && playerCurrency != null;
     }
 
 
