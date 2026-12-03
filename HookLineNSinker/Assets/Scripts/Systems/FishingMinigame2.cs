@@ -2,13 +2,14 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using System.Runtime.CompilerServices;
 
 public partial class FishingMinigame : MonoBehaviour
 {
     private int lineTension; // increases while not aligned with fish
-    private int fishStamina; // duration of struggle (current fishStamina
     public bool inPlay;
     private int lives; // 3 lives, regen 1 on skill check rounds that you don't fail
     private Fishclass cfishClass;
@@ -22,6 +23,7 @@ public partial class FishingMinigame : MonoBehaviour
     private bool noFailure = true;
     public float pointerSpeed = 200;
     public GameObject[] lifeIndicator;
+    private bool spinMeBaby = false;
     /* For lining up the rotation check the rotation vs slider amt
      * say set it to .5 and check against rotation
      * Though should assumably be 180 and .25:90 meaning the rotation as to be within those past
@@ -31,6 +33,12 @@ public partial class FishingMinigame : MonoBehaviour
     // Rod alignment Fish Struggle
     public Slider rodAlignment;
     public GameObject rodHandle;
+
+    [Header("Continuous fish struggle")]
+    [SerializeField, Range(0f, 1f)] private float baseStruggleChance = 0.25f;
+    [SerializeField, Range(0f, 1f)] private float struggleChancePerPound = 0.10f;
+    [SerializeField, Range(0f, 1f)] private float maxStruggleChance = 0.85f;
+    [SerializeField, Min(0.05f)] private float struggleCheckInterval = 0.75f;
 
     [Header("UiExtra")]
     public GameObject sideBarUi;
@@ -50,7 +58,6 @@ public partial class FishingMinigame : MonoBehaviour
 
         //inPlay = true; ex
         cfishClass = currentFish.GetComponent<Fishclass>();
-        int stamMax = (int)(cfishClass.weight * 3);
         height = 0; // Do not carry unfinished upward movement into the next catch.
         lineTension = 0; // breaks if it hits 10
         rodHandle.GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
@@ -60,45 +67,34 @@ public partial class FishingMinigame : MonoBehaviour
 
         totalChecks = 0; // as it goes up checks get harder
 
-        // start height increase for skillCheck
-        Coroutine cameraMoving = StartCoroutine(MoveUpwards());
+        // The previous catch turned the skill check off.
+        checkObj.SetActive(true);
 
+        // Skill checks and fish movement run independently for the entire catch.
+        Coroutine cameraMoving = StartCoroutine(MoveUpwards());
+        Coroutine checks = StartCoroutine(ContinuousSkillChecks());
+        Coroutine struggle = StartCoroutine(FishStrugle());
+
+        // Monitor both failure conditions while checks are waiting for input.
         while (inPlay)
         {
-            // start skill check (getting them in a row give a bonus to the amount it travels upwards?)
-            checkObj.SetActive(true);
-            yield return StartCoroutine(SkillRoutine());
-            checkObj.SetActive(false);
-
-            // check for failure
-            if (lives == 0)
+            if (lives <= 0 || lineTension >= 10)
             {
                 inPlay = false;
-                win = false;
                 break;
             }
-            // check for win
             if (camera.transform.position.y > -280f)
             {
-                inPlay = false;
                 win = true;
-                break;
-            }
-
-            // start struggle
-            fishStamina = stamMax;
-            yield return StartCoroutine(FishStrugle());
-            
-            // check for failure
-            if (lineTension >= 10)
-            {
                 inPlay = false;
-                win = false;
                 break;
             }
-
             yield return null;
         }
+
+        StopCoroutine(checks);
+        StopCoroutine(struggle);
+        checkObj.SetActive(false);
 
         // this will be implemented later once more ui has been developed
         if (win)
@@ -129,12 +125,18 @@ public partial class FishingMinigame : MonoBehaviour
         Destroy(currentFish);
     }
 
+    private IEnumerator ContinuousSkillChecks()
+    {
+        while (inPlay)
+            yield return SkillRoutine();
+    }
+
     IEnumerator SkillRoutine()
     {
         int checkCount = Random.Range(3, 7);
         noFailure = true;
 
-        while (checkCount > 0)
+        while (inPlay && checkCount > 0)
         {
             if (lives == 0)
             {
@@ -150,7 +152,7 @@ public partial class FishingMinigame : MonoBehaviour
             }
 
             // skill check
-            yield return StartCoroutine(SkillCheck());
+            yield return SkillCheck();
 
             checkCount--;
             yield return null;
@@ -188,13 +190,13 @@ public partial class FishingMinigame : MonoBehaviour
         // giving the player a second to breathe
         yield return new WaitForSeconds(1);
 
-        bool spinMeBaby = true;
+        spinMeBaby = true;
 
         while (spinMeBaby)
         {
             pointerRot.transform.Rotate(0, 0, (pointerSpeed / slowSpeed) * Time.deltaTime);
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-                spinMeBaby = false;
+            //if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !IsPointerOverRodControl())
+            //    spinMeBaby = false;
 
             yield return null;
         }
@@ -230,55 +232,48 @@ public partial class FishingMinigame : MonoBehaviour
         yield return new WaitForSeconds(1);
     }
 
-    IEnumerator FishStrugle()
+    // Clicking/dragging the rod should not also submit a skill check.
+    private bool IsPointerOverRodControl()
     {
-        // start coroutine for knob and line color change for red
-        
-        int fS = fishStamina * 3; // perhaps make the multiplier a modifier later on?
-
-        // decrease lineTension
-        lineTension = (lineTension > 5) ? Random.Range(0, 4) : 0;
-
-        while (fS > 0)
+        if (EventSystem.current == null || Mouse.current == null || rodSlider == null) return false;
+        PointerEventData pointer = new PointerEventData(EventSystem.current)
         {
-            /*
-             * tension line increases by 1 when the knob rotation is over like 7 or 8
-             * likewise decrease by 1 when the knob rotation is under.
-             * if tension gets to 10 the line breaks and the fish escapes
-             */
+            position = Mouse.current.position.ReadValue()
+        };
+        List<RaycastResult> hits = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointer, hits);
+        foreach (RaycastResult hit in hits)
+            if (hit.gameObject != null && hit.gameObject.transform.IsChildOf(rodSlider.transform))
+                return true;
+        return false;
+    }
 
+    // Heavier fish have a higher chance to move on each tick, rather than a
+    // longer struggle. This loop lasts until the catch ends.
+    private IEnumerator FishStrugle()
+    {
+        Image handleImage = rodHandle.GetComponent<Image>();
+        float chance = Mathf.Clamp(baseStruggleChance + Mathf.Max(0f, cfishClass.weight) * struggleChancePerPound,
+            0f, Mathf.Clamp01(maxStruggleChance));
 
-            /*if (rodHandle.transform.localRotation.z > 7 || rodHandle.transform.localRotation.z < -7)
-                lineTension++;*/
-            float handleAngle = Mathf.DeltaAngle( 0f, rodHandle.transform.localEulerAngles.z);
+        while (inPlay)
+        {
+            yield return new WaitForSeconds(Mathf.Max(0.05f, struggleCheckInterval));
+            if (!inPlay) yield break;
 
+            float handleAngle = Mathf.DeltaAngle(0f, rodHandle.transform.localEulerAngles.z);
             if (Mathf.Abs(handleAngle) > 7f)
-                lineTension++;
+                lineTension = Mathf.Min(10, lineTension + 1);
+            else
+                lineTension = Mathf.Max(0, lineTension - 1);
 
-            if (lineTension >= 10)
-                yield break;
+            if (handleImage != null)
+                handleImage.color = new Color(1f, 1f - lineTension * .1f, 1f - lineTension * .1f, 1f);
+            if (lineTension >= 10) yield break;
 
-            // higher the tension closer to red it is.
-            rodHandle.GetComponent<Image>().color = new Color(1f, (1f - ((float)lineTension * .1f)), (1f - ((float)lineTension * .1f)), 1f);
-
-            // change position / rotation
-            float randChange = Random.Range(0, 100);
-            if (randChange < 35)
-            {
-                StartCoroutine(FishRotate());
-            }
-
-            yield return new WaitForSeconds(.75f);
-            fS--;
+            if (Random.value < chance)
+                yield return FishRotate();
         }
-
-        // end coroutine for knob and line color chng
-
-        /*
-         * For angle change, check the value of the slider and it determines the fish angle change
-         * likewise determine a float to angle conversion
-         * 
-         */
     }
 
     IEnumerator FishRotate()
@@ -417,5 +412,10 @@ public partial class FishingMinigame : MonoBehaviour
             default:
                 break;
         }*/
+    }
+
+    public void SpinMeBabyFalse()
+    {
+        spinMeBaby = false;
     }
 }
