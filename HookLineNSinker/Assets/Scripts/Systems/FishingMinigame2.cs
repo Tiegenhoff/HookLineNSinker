@@ -74,6 +74,7 @@ public partial class FishingMinigame : MonoBehaviour
         Coroutine cameraMoving = StartCoroutine(MoveUpwards());
         Coroutine checks = StartCoroutine(ContinuousSkillChecks());
         Coroutine struggle = StartCoroutine(FishStrugle());
+        Coroutine heartbeat = StartCoroutine(HeartBeat());
 
         // Monitor both failure conditions while checks are waiting for input.
         while (inPlay)
@@ -94,6 +95,8 @@ public partial class FishingMinigame : MonoBehaviour
 
         StopCoroutine(checks);
         StopCoroutine(struggle);
+        StopCoroutine(heartbeat);
+        ResetHeartPositions();
         checkObj.SetActive(false);
 
         // this will be implemented later once more ui has been developed
@@ -500,4 +503,65 @@ public partial class FishingMinigame : MonoBehaviour
 
         uiDBD2.SetActive(false);
     }
+
+
+
+    [Header("health positions")]
+    public Transform[] defHealthPos;
+    public Transform[] newHealthPos;
+    private Vector3[] startingHeartPositions;
+
+    public IEnumerator HeartBeat()
+    {
+        startingHeartPositions = new Vector3[lifeIndicator.Length];
+
+        for (int i = 0; i < lifeIndicator.Length; i++)
+        {
+            if (lifeIndicator[i] == null || newHealthPos[i] == null)
+            {
+                startingHeartPositions = null;
+                yield break;
+            }
+
+            startingHeartPositions[i] = lifeIndicator[i].transform.localPosition;
+        }
+
+        while (inPlay)
+        {
+            for (int i = 0; i < lifeIndicator.Length; i++)
+            {
+                yield return new WaitForSeconds(0.2f * Mathf.Max(1, lives));
+
+                if (!inPlay)
+                    break;
+
+                lifeIndicator[i].transform.position = newHealthPos[i].position;
+            }
+
+            for (int i = 0; i < lifeIndicator.Length && inPlay; i++)
+            {
+                yield return new WaitForSeconds(0.2f * Mathf.Max(1, lives));
+
+                if (!inPlay)
+                    break;
+
+                lifeIndicator[i].transform.localPosition = startingHeartPositions[i];
+            }
+        }
+
+        ResetHeartPositions();
+    }
+
+    private void ResetHeartPositions()
+    {
+        if (startingHeartPositions == null || lifeIndicator == null)
+            return;
+
+        for (int i = 0; i < lifeIndicator.Length && i < startingHeartPositions.Length; i++)
+        {
+            if (lifeIndicator[i] != null)
+                lifeIndicator[i].transform.localPosition = startingHeartPositions[i];
+        }
+    }
+
 }
