@@ -221,7 +221,7 @@ public partial class FishingMinigame : MonoBehaviour
         {
             Debug.Log("Win");
             SoundEffects.Play(skillCheckSuccessSound != null
-                ? skillCheckSuccessSound : Resources.Load<AudioClip>("Sounds/Win"));
+                ? skillCheckSuccessSound : Resources.Load<AudioClip>("SkillCheckSounds/Win"));
             // Each rod tier pulls proportionally farther on a successful check.
             // Accumulate pending movement so a new success does not erase it.
             height += (noFailure ? 25f : 15f) * GetRodLevel();
@@ -236,7 +236,7 @@ public partial class FishingMinigame : MonoBehaviour
         {
             Debug.Log("Lose");
             SoundEffects.Play(skillCheckFailureSound != null
-                ? skillCheckFailureSound : Resources.Load<AudioClip>("Sounds/Fail"));
+                ? skillCheckFailureSound : Resources.Load<AudioClip>("SkillCheckSounds/Fail"));
             noFailure = false;
             LifeChange(-1); //lives--;
             

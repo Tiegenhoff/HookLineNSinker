@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class RodSlider : MonoBehaviour, IPointerDownHandler, IDragHandler
+public class RodSlider : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     public Slider slider;
     public Transform knob;
@@ -19,6 +19,7 @@ public class RodSlider : MonoBehaviour, IPointerDownHandler, IDragHandler
     private float previousSliderValue;
     private float startingAngle;
     private float pendingRotation;
+    private int? activePointerId;
 
     private void Start()
     {
@@ -71,14 +72,26 @@ public class RodSlider : MonoBehaviour, IPointerDownHandler, IDragHandler
     #region knobControls
     public void OnPointerDown(PointerEventData eventData)
     {
-        //Debug.Log("Pointer Is Down!");
+        // A second finger can use the skill-check button without taking over the rod.
+        if (activePointerId.HasValue && activePointerId.Value != eventData.pointerId) return;
+        activePointerId = eventData.pointerId;
         UpdateSliderFromMouse(eventData.position);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        //Debug.Log("I Am Dragging It!");
+        if (activePointerId != eventData.pointerId) return;
         UpdateSliderFromMouse(eventData.position);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (activePointerId == eventData.pointerId) activePointerId = null;
+    }
+
+    private void OnDisable()
+    {
+        activePointerId = null;
     }
 
     private void UpdateSliderFromMouse(Vector2 mousePosition)
