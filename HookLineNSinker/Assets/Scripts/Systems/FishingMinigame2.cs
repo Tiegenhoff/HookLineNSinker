@@ -99,7 +99,6 @@ public partial class FishingMinigame : MonoBehaviour
         // this will be implemented later once more ui has been developed
         if (win)
         {
-            // CanvasRUI (1)'s encyclopedia can be inactive when the fish is caught.
             GameObject rui = GameObject.Find("CanvasRUI (1)");
             FishEncyclopediaController encyclopedia = rui != null
                 ? rui.GetComponentInChildren<FishEncyclopediaController>(true) : null;
@@ -218,7 +217,11 @@ public partial class FishingMinigame : MonoBehaviour
             // Each rod tier pulls proportionally farther on a successful check.
             // Accumulate pending movement so a new success does not erase it.
             height += (noFailure ? 25f : 15f) * GetRodLevel();
+
+            checkSize.value = 1f; // set full max on win to indicate success
             
+            PlayScaleAndFade();
+
             //camera.transform.position += new Vector3(0, height, 0);
         }
         else
@@ -226,13 +229,15 @@ public partial class FishingMinigame : MonoBehaviour
             Debug.Log("Lose");
             noFailure = false;
             LifeChange(-1); //lives--;
+            
+            TriggerLoseFlashAndShake();
         }
 
         totalChecks++;
         yield return new WaitForSeconds(1);
     }
 
-    // Clicking/dragging the rod should not also submit a skill check.
+    
     private bool IsPointerOverRodControl()
     {
         if (EventSystem.current == null || Mouse.current == null || rodSlider == null) return false;
@@ -248,8 +253,7 @@ public partial class FishingMinigame : MonoBehaviour
         return false;
     }
 
-    // Heavier fish have a higher chance to move on each tick, rather than a
-    // longer struggle. This loop lasts until the catch ends.
+    // Heavier fish have a higher chance to move on each tick, rather than a longer struggle
     private IEnumerator FishStrugle()
     {
         Image handleImage = rodHandle.GetComponent<Image>();
@@ -417,5 +421,83 @@ public partial class FishingMinigame : MonoBehaviour
     public void SpinMeBabyFalse()
     {
         spinMeBaby = false;
+    }
+
+
+    [Header("Dbd circle extras")]
+    public Image uiImage;
+    public RectTransform rectTransform;
+    public Vector2 originalPosition;
+    public void TriggerLoseFlashAndShake(float duration = 0.75f, float shakeMagnitude = 10f, float shakeSpeed = 50f)
+    {
+        rectTransform.anchoredPosition = originalPosition;
+        uiImage.color = Color.white;
+
+        StartCoroutine(FlashAndShakeCoroutine(duration, shakeMagnitude, shakeSpeed));
+    }
+
+    private IEnumerator FlashAndShakeCoroutine(float duration, float magnitude, float speed)
+    {
+        uiImage.color = Color.red;
+        checkSize.value = 1f;
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            float xOffset = Mathf.Sin(elapsed * speed) * magnitude;
+            rectTransform.anchoredPosition = originalPosition + new Vector2(xOffset, 0f);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        rectTransform.anchoredPosition = originalPosition;
+        uiImage.color = Color.white;
+    }
+
+
+    [Header("DBD WinAnim")]
+    public Image uiImage2;
+    public GameObject uiDBD2;
+    public void PlayScaleAndFade(float duration = 0.75f)
+    {
+        uiDBD2.transform.localScale = Vector3.one;
+
+        Color startColor = uiImage2.color;
+        startColor.a = 1f;
+        uiImage2.color = startColor;
+
+        uiDBD2.SetActive(true);
+
+        StartCoroutine(WinScaleAndFade(duration));
+    }
+
+    private IEnumerator WinScaleAndFade(float duration)
+    {
+        float elapsed = 0f;
+        Vector3 startScale = Vector3.one;
+        Vector3 targetScale = new Vector3(2f, 2f, 1f);
+
+        Color currentColor = uiImage2.color;
+
+        while (elapsed < duration)
+        {
+            float t = elapsed / duration;
+
+            uiDBD2.transform.localScale = Vector3.Lerp(startScale, targetScale, t);
+
+            currentColor.a = Mathf.Lerp(1f, 0f, t);
+            uiImage2.color = currentColor;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        uiDBD2.transform.localScale = targetScale;
+        currentColor.a = 0f;
+        uiImage2.color = currentColor;
+
+        uiDBD2.SetActive(false);
     }
 }
