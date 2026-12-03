@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using Unity.VisualScripting;
+using System.Runtime.CompilerServices;
 
 public partial class FishingMinigame : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public partial class FishingMinigame : MonoBehaviour
     private int totalChecks;
     private bool noFailure = true;
     public float pointerSpeed = 200;
+    public GameObject[] lifeIndicator;
     /* For lining up the rotation check the rotation vs slider amt
      * say set it to .5 and check against rotation
      * Though should assumably be 180 and .25:90 meaning the rotation as to be within those past
@@ -53,6 +55,8 @@ public partial class FishingMinigame : MonoBehaviour
         lineTension = 0; // breaks if it hits 10
         rodHandle.GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
         lives = 3;
+        for (int i = 0; i < lifeIndicator.Length; i++)
+            lifeIndicator[i].SetActive(true);
 
         totalChecks = 0; // as it goes up checks get harder
 
@@ -153,7 +157,7 @@ public partial class FishingMinigame : MonoBehaviour
         }
 
         if (noFailure && lives < 3)
-            lives++;
+            LifeChange(1); //lives++;
     }
 
     IEnumerator SkillCheck()
@@ -219,7 +223,7 @@ public partial class FishingMinigame : MonoBehaviour
         {
             Debug.Log("Lose");
             noFailure = false;
-            lives--;
+            LifeChange(-1); //lives--;
         }
 
         totalChecks++;
@@ -387,5 +391,31 @@ public partial class FishingMinigame : MonoBehaviour
             }
             yield return null;
         }
+    }
+
+    private void LifeChange(int change)
+    {
+        lives += change;
+        for (int i = 0; i < lifeIndicator.Length; i++)
+        {
+            bool active = (i < lives);
+            lifeIndicator[i].SetActive(active);
+        }
+
+        /*
+        switch (lives)
+        {
+            case 0:
+                lifeIndicator[0].SetActive(false); // final life indicator
+                goto case 1;
+            case 1:
+                lifeIndicator[1].SetActive(false); // second life indicator
+                goto case 2;
+            case 2:
+                lifeIndicator[2].SetActive(false); // fire life indicator
+                break;
+            default:
+                break;
+        }*/
     }
 }
