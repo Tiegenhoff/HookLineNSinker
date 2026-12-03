@@ -99,6 +99,15 @@ public partial class FishingMinigame : MonoBehaviour
         // this will be implemented later once more ui has been developed
         if (win)
         {
+            // CanvasRUI (1)'s encyclopedia can be inactive when the fish is caught.
+            GameObject rui = GameObject.Find("CanvasRUI (1)");
+            FishEncyclopediaController encyclopedia = rui != null
+                ? rui.GetComponentInChildren<FishEncyclopediaController>(true) : null;
+            if (encyclopedia != null) encyclopedia.RecordCaughtFish(cfishClass);
+            else Debug.LogWarning("Could not find the RUI (1) encyclopedia for this catch.");
+
+            var wallet = GetComponent<PlayerCurrency>();
+            if (wallet != null && cfishClass != null) wallet.AddCurrency(cfishClass.getmoney());
             osm.OpenMe(currentFish);
         }
         else
@@ -200,7 +209,9 @@ public partial class FishingMinigame : MonoBehaviour
         if (angleFromStart <= zoneWidth)
         {
             Debug.Log("Win");
-            height = (noFailure) ? 25 : 15; // this can be changed or edited down the line
+            // Each rod tier pulls proportionally farther on a successful check.
+            // Accumulate pending movement so a new success does not erase it.
+            height += (noFailure ? 25f : 15f) * GetRodLevel();
             
             //camera.transform.position += new Vector3(0, height, 0);
         }
@@ -333,6 +344,13 @@ public partial class FishingMinigame : MonoBehaviour
     }
 
     float height;
+
+    private int GetRodLevel()
+    {
+        MainSystem mainSystem = GetComponent<MainSystem>();
+        return mainSystem != null ? Mathf.Max(1, mainSystem.UnlockedTier) : 1;
+    }
+
     private IEnumerator MoveUpwards()
     {
         bool weFly = true;
@@ -352,7 +370,8 @@ public partial class FishingMinigame : MonoBehaviour
                 float timer = 0;
 
                 Vector3 start = camera.transform.position;
-                Vector3 end = start + new Vector3(0, 1, 0);
+                float step = Mathf.Min(height, GetRodLevel());
+                Vector3 end = start + new Vector3(0, step, 0);
 
                 while (timer < .05f)
                 {
@@ -363,7 +382,7 @@ public partial class FishingMinigame : MonoBehaviour
                     yield return null;
                 }
 
-                height--;
+                height = Mathf.Max(0f, height - step);
                 camera.transform.position = end;
             }
             yield return null;

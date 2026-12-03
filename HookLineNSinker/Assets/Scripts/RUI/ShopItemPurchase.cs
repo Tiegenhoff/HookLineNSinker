@@ -23,8 +23,8 @@ public class ShopItemPurchase : MonoBehaviour
             return;
 
         purchased = true;
-        modSelectionButton.SetActive(true);
-        shopButton.interactable = false;
-        shopItemCanvasGroup.alpha = 0.4f;
+        if (modSelectionButton != null) modSelectionButton.SetActive(true);
+        if (shopButton != null) shopButton.interactable = false;
+        if (shopItemCanvasGroup != null) shopItemCanvasGroup.alpha = 0.4f;
     }
 }

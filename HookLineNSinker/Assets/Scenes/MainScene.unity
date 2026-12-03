@@ -1851,8 +1851,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 986968283}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1927,8 +1927,8 @@ RectTransform:
   - {fileID: 1338066811}
   m_Father: {fileID: 817882310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4324,6 +4324,21 @@ MonoBehaviour:
   castingFunction: {fileID: 7280333177364309902}
   fishingMinigame: {fileID: 4419143998895994780}
   depth: -670
+  playerCurrency: {fileID: 0}
+  upgradeButtons: []
+  upgradeLabelTemplate: {fileID: 0}
+  rodUpgradeCosts: 4b00000096000000fa000000900100005802000052030000b0040000i
+  unlockedTier: 1
+  rodUpgradeImage: {fileID: 0}
+  rodTierColors:
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.75, g: 0.85, b: 0.72, a: 1}
+  - {r: 0.55, g: 0.8, b: 0.95, a: 1}
+  - {r: 0.38, g: 0.72, b: 0.92, a: 1}
+  - {r: 0.68, g: 0.48, b: 0.9, a: 1}
+  - {r: 0.92, g: 0.46, b: 0.67, a: 1}
+  - {r: 1, g: 0.69, b: 0.32, a: 1}
+  - {r: 1, g: 0.88, b: 0.38, a: 1}
   pause: 0
   currentFishingRod: {fileID: 0}
   currentLure: {fileID: 0}
@@ -7675,6 +7690,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 2358734272292192929}
   itemIcon: {fileID: 21300000, guid: 723d0bbfaf213494a8d2d6738c7204c8, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!114 &777966335672088167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7999,6 +8017,20 @@ RectTransform:
   m_AnchoredPosition: {x: 153.83, y: -186.8}
   m_SizeDelta: {x: 211.4812, y: 130.9086}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &810000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3912132788623565106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f77351d19c315459813637b559cd79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCurrency
+  currentCurrency: 600
+  currencyText: {fileID: 3872025034262884407}
 --- !u!1 &818882290081854622
 GameObject:
   m_ObjectHideFlags: 0
@@ -8541,7 +8573,7 @@ MonoBehaviour:
   confirmationText: {fileID: 8346934527828889881}
   confirmPurchaseButton: {fileID: 899208314113721234}
   cancelPurchaseButton: {fileID: 7752256198896493604}
-  playerCurrency: {fileID: 0}
+  playerCurrency: {fileID: 810000000000000001}
   shopMessagePopup: {fileID: 1276049729381123134}
   messageText: {fileID: 1303459384525014440}
   messageOkayButton: {fileID: 5579094214818598150}
@@ -14553,6 +14585,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: f248b44ddc928de46940780e5175657d, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!1 &2226702281143171583
 GameObject:
   m_ObjectHideFlags: 0
@@ -15030,6 +15065,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 937bcb39ebc2ce640a559a984ec78817, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!222 &2352516511614710817
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15074,6 +15112,7 @@ MonoBehaviour:
   modSelectionPanel: {fileID: 5647359584955117518}
   baitSlotIcon: {fileID: 8337580524040813320}
   hookSlotIcon: {fileID: 5461076891888986090}
+  mainSystem: {fileID: 0}
 --- !u!222 &2359863677223583795
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15331,6 +15370,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 2358734272292192929}
   itemIcon: {fileID: 21300000, guid: a142415b38754a84a88913a53b382d37, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!114 &2446734859809837312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20141,6 +20183,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 3760ceb5b57bd984c8037e51057c096f, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!1 &3681901191936622389
 GameObject:
   m_ObjectHideFlags: 0
@@ -20993,6 +21038,7 @@ GameObject:
   - component: {fileID: 7280333177364309902}
   - component: {fileID: 7280333177364309901}
   - component: {fileID: 7280333177364309903}
+  - component: {fileID: 810000000000000001}
   m_Layer: 0
   m_Name: MainSystem
   m_TagString: Untagged
@@ -23025,6 +23071,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 2358734272292192929}
   itemIcon: {fileID: 21300000, guid: 937bcb39ebc2ce640a559a984ec78817, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!222 &4331781914960244466
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -23486,6 +23535,7 @@ MonoBehaviour:
   rodKnob: {fileID: 196168012900997643}
   skillCheckG: {fileID: 9210830874745230976}
   skillCheckSlider: {fileID: 8523653486444494317}
+  fishShadowColor: {r: 0.32, g: 0.32, b: 0.32, a: 1}
   currentFish: {fileID: 0}
   currentDepth: 0
   ladAnimatior: {fileID: 4701851805694711347}
@@ -26950,6 +27000,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 871813dc16626214ea07c71d46a93803, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!1 &5210018512459947587
 GameObject:
   m_ObjectHideFlags: 0
@@ -27807,7 +27860,7 @@ MonoBehaviour:
   itemName: Worm Bait
   itemIcon: {fileID: 21300000, guid: 0084676e257763d40a1f302d47a993ec, type: 3}
   rarity: Uncommon
-  description: Decent quality bait used to catch large fish.
+  description: Reusable worm bait. Reduces the wait for a bite by 20%.
   price: 20
   purchaseHandler: {fileID: 5719112380069986951}
 --- !u!222 &5372075591538530980
@@ -28815,7 +28868,7 @@ MonoBehaviour:
   itemName: Roach Bait
   itemIcon: {fileID: 21300000, guid: 3760ceb5b57bd984c8037e51057c096f, type: 3}
   rarity: Common
-  description: For when you're too broke to afford actual bait.
+  description: A cheap reusable bait. Reduces the wait for a bite by 10%.
   price: 5
   purchaseHandler: {fileID: 8072079359587329202}
 --- !u!1 &5546843998367421123
@@ -30871,6 +30924,7 @@ GameObject:
   - component: {fileID: 2868584818014731215}
   - component: {fileID: 1943673713515660797}
   - component: {fileID: 3993527799286868554}
+  - component: {fileID: 6168208501146784204}
   m_Layer: 5
   m_Name: FishDetailsPopup
   m_TagString: Untagged
@@ -30878,6 +30932,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6168208501146784204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6168208501146784203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007462d577139e7439b965501999f9e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoneySpawn
+  moneyPrefab: {fileID: 45335964872977395, guid: d6c47535be15c3c4dbb7952837a76b92, type: 3}
+  moveSpeed: 5
+  cam: {fileID: 330585545}
 --- !u!114 &6168484372597126252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33397,6 +33466,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 723d0bbfaf213494a8d2d6738c7204c8, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!114 &6772809805403909764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34952,6 +35024,7 @@ MonoBehaviour:
   modSelectionPanel: {fileID: 6950807580563958350}
   baitSlotIcon: {fileID: 199822515833941200}
   hookSlotIcon: {fileID: 4395512230234272728}
+  mainSystem: {fileID: 0}
 --- !u!224 &7078092758887310994
 RectTransform:
   m_ObjectHideFlags: 0
@@ -35307,7 +35380,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &7151888297520278828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35618,9 +35691,61 @@ MonoBehaviour:
     - fishType: 0
       fish: {fileID: 278584943049550983, guid: e4764ca9c8314e845b8c8c63b77275b6, type: 3}
     - fishType: 0
+      fish: {fileID: 278584943049550983, guid: aba6dade970b85c4599542554e904bca, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: d291416a1c3c9fd4b990ce2c19884dd0, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 87d5397d6568a05479c3990f460fbae3, type: 3}
+  - depth: -1060
+    fish:
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 4004aa7691803fe438bd2a77acfe49c9, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 0b21312de47f36d49a2e212159ad2454, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: caa64d8d764d46b4d9085d2cf6e4a64c, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 80c1b456b786d9d428077797a5a0d61f, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 10c592a322a12794cac672949122f2ab, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 0b1c96928bdb78247956168f95fc81a9, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 441a26df6fd535645b2aac6c5d572fae, type: 3}
+  - depth: -1450
+    fish:
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 78c09b178e5611345a4349073ec6844d, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: c38c47fe1f6f72e45bd4043cc5a63056, type: 3}
+  - depth: -1840
+    fish:
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 22c3178a5a31bc444bee761b1ea8481c, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: d8e4ec45e1a68c64d85b0b75cf905adf, type: 3}
+  - depth: -2230
+    fish:
+    - fishType: 0
       fish: {fileID: 1220885317663146805, guid: ba0ba3a68a65a324287ec022e7b3496c, type: 3}
     - fishType: 0
+      fish: {fileID: 278584943049550983, guid: e19061506bf3549409e60273383626df, type: 3}
+  - depth: -2620
+    fish:
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: 2ac24ee0fedcb3d48aebf713252109af, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: ffdffbf06d80f6343bef8b2a13f683d4, type: 3}
+  - depth: -3010
+    fish:
+    - fishType: 0
       fish: {fileID: 2249364832170716062, guid: eda6428dc060d4f4ead2ebfddeaaffff, type: 3}
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: dcbbef197edd9534d93f9c0c99e50911, type: 3}
+  - depth: -3400
+    fish:
+    - fishType: 0
+      fish: {fileID: 278584943049550983, guid: ac30710c2bd1d1546a9ecba74970adcd, type: 3}
   catchFunction: {fileID: 7280333177364309901}
 --- !u!114 &7280333177364309903
 MonoBehaviour:
@@ -35640,6 +35765,7 @@ MonoBehaviour:
   fishFlavorTEXT: {fileID: 2208641624623088307}
   fishImage: {fileID: 4883679275706170455}
   rarityColor: {fileID: 0}
+  mSpawn: {fileID: 6168208501146784204}
 --- !u!224 &7285517010800541547
 RectTransform:
   m_ObjectHideFlags: 0
@@ -38419,6 +38545,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 0084676e257763d40a1f302d47a993ec, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!114 &7906017680635909139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40534,6 +40663,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: 3f9b380df11873249b12dc4f73b2a141, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!1 &8355443262247322267
 GameObject:
   m_ObjectHideFlags: 0
@@ -42865,17 +42997,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7886454461052345028}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1406065507666524289}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -11.603, y: 224}
-  m_SizeDelta: {x: 543.9675, y: 319.2892}
+  m_SizeDelta: {x: 450, y: 450}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8992720078163136123
 RectTransform:
@@ -42966,6 +43098,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 7075019923520463377}
   itemIcon: {fileID: 21300000, guid: a142415b38754a84a88913a53b382d37, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!222 &9006828723520307406
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -43482,6 +43617,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModItemButton
   selectionController: {fileID: 2358734272292192929}
   itemIcon: {fileID: 21300000, guid: 871813dc16626214ea07c71d46a93803, type: 3}
+  itemCategory: 0
+  biteWaitReduction: 0
+  purchase: {fileID: 0}
 --- !u!224 &9143363258110835018
 RectTransform:
   m_ObjectHideFlags: 0

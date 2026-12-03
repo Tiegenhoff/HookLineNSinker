@@ -44,10 +44,12 @@ public class RodDepthSlider : MonoBehaviour
         depthSlider.minValue = (int)FishingDepth.Tier1;
 
         // Sets the largest selectable tier
-        depthSlider.maxValue = (int)FishingDepth.Tier8;
+        depthSlider.maxValue = mainSystem.UnlockedTier;
 
         // Makes the slider select whole-number depth tiers
         depthSlider.wholeNumbers = true;
+
+        mainSystem.RodUpgraded += RefreshUnlockedTiers;
 
         // Adds the depth-changing function to the slider's value change event
         depthSlider.onValueChanged.AddListener(ChangeFishingDepth);
@@ -85,9 +87,17 @@ public class RodDepthSlider : MonoBehaviour
             depthText.text = mainSystem.GetFishingDepth().ToString();
     }
 
+    private void RefreshUnlockedTiers()
+    {
+        if (depthSlider != null && mainSystem != null)
+            depthSlider.maxValue = mainSystem.UnlockedTier;
+    }
+
     // Runs when the script is disabled or destroyed
     private void OnDisable()
     {
+        if (mainSystem != null) mainSystem.RodUpgraded -= RefreshUnlockedTiers;
+
         // Checks whether a slider has been assigned
         if (depthSlider != null)
         {

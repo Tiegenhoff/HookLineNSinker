@@ -77,6 +77,19 @@ namespace HookLineNSinker
         // Stores a reference to the separate catch function script
         [SerializeField] private CatchFunction catchFunction;
 
+        // Returns the prefabs used to rebuild caught-fish entries after restarting.
+        public IEnumerable<Fishclass> GetConfiguredFish()
+        {
+            HashSet<Fishclass> seen = new HashSet<Fishclass>();
+            foreach (DepthFishList group in fishByDepth)
+            {
+                if (group == null || group.Fish == null) continue;
+                foreach (FishEntry entry in group.Fish)
+                    if (entry != null && entry.Fish != null && seen.Add(entry.Fish))
+                        yield return entry.Fish;
+            }
+        }
+
         // Starts the casting process using the depth provided by the caller
         public void Cast(int depth)
         {
@@ -112,15 +125,14 @@ namespace HookLineNSinker
             {
                 // Creates a random waiting time between the minimum and maximum wait times
                 float waitTime = Random.Range(CastingConstants.MIN_WAIT_SECONDS, CastingConstants.MAX_WAIT_SECONDS);
+                var main = GetComponent<MainSystem>();
+                if (main != null) waitTime *= 1f - main.EquippedBaitWaitReduction;
 
                 // Waits for the randomly selected amount of time before attempting to catch a fish
                 yield return new WaitForSeconds(waitTime);
 
-                // Generates a random floating-point number between the minimum and maximum roll values
-                float roll = Random.Range(CastingConstants.MIN_ROLL_VALUE, CastingConstants.MAX_ROLL_VALUE);
-
-                // Finds the best fish that the current roll is able to catch at the requested depth
-                Fishclass selectedFish = SelectFish(depth, roll);
+                // Roll for a fish at this depth. If nothing qualifies, wait and roll again.
+                Fishclass selectedFish = SelectFish(depth);
 
                 // Checks whether a valid fish was found
                 if (selectedFish != null)
@@ -135,106 +147,38 @@ namespace HookLineNSinker
             }
         }
 
-        // Finds which fish should be caught based on the requested depth and random roll
-        private Fishclass SelectFish(int depth, float roll)
+        // Selects one fish in proportion to its catch weight at this depth
+        // Roll 0-100 once per attempt and choose the lowest threshold that contains it.
+        // Thresholds are cumulative: a roll above every threshold means no bite.
+        private Fishclass SelectFish(int depth)
         {
-            // Finds the group of fish that belongs to the requested depth
-            DepthFishList depthFish = GetFishForDepth(depth);
-
-            // Checks whether no fish group was found for the requested depth
-            if (depthFish == null)
+            DepthFishList group = GetFishForDepth(depth);
+            if (group == null || group.Fish.Count == 0)
             {
-                // Prints a warning to the Unity Console so we know the requested depth has no fish configured
                 Debug.LogWarning("No fish have been configured for depth " + depth + ".");
-
-                // Returns null because there is no fish available to select
                 return null;
             }
 
-            // Creates a list that will contain all fish tied for the lowest qualifying catch rate
-            List<Fishclass> lowestCatchRateFish = new List<Fishclass>();
-
-            // Stores the lowest catch rate found so far
-            float lowestCatchRate = float.MaxValue;
-
-            // Loops through every fish assigned to the requested depth
-            foreach (FishEntry fishEntry in depthFish.Fish)
+            float roll = Random.Range(0f, 100f);
+            float lowestThreshold = float.MaxValue;
+            List<Fishclass> tied = new List<Fishclass>();
+            foreach (FishEntry entry in group.Fish)
             {
-                // Checks whether the current Inspector entry is missing
-                if (fishEntry == null)
+                if (entry == null || entry.Fish == null) continue;
+                float threshold = entry.Fish.catchrate;
+                if (threshold <= 0f || threshold > 100f || roll >= threshold) continue;
+                if (threshold < lowestThreshold)
                 {
-                    // Skips this entry because there is no fish information to use
-                    continue;
+                    lowestThreshold = threshold;
+                    tied.Clear();
+                    tied.Add(entry.Fish);
                 }
-
-                // Gets the actual fishclass component from the current fish entry
-                Fishclass currentFish = fishEntry.Fish;
-
-                // Checks whether the actual fishclass reference is missing
-                if (currentFish == null)
+                else if (threshold == lowestThreshold)
                 {
-                    // Skips this entry because there is no actual fish to check
-                    continue;
-                }
-
-                // The depth list is authoritative. A fish can appear in multiple tiers.
-
-                // Gets the catch rate from the current fish
-                float currentCatchRate = currentFish.getcatchrate();
-
-                // Checks whether the fish has an invalid catch rate below the allowed minimum
-                if (currentCatchRate < CastingConstants.MIN_CATCH_RATE)
-                {
-                    // Skips this fish becuase it's catch rate is invalid
-                    continue;
-                }
-
-                // Checks whether the random roll is lower than the fish's catch rate
-                if (roll < currentCatchRate)
-                {
-                    // Skips this fish because the random roll did not pass it's catch rate
-                    continue;
-                }
-
-                // Checks whether this fish has a lower catch rate than every qualifying fish found so far
-                if (currentCatchRate < lowestCatchRate)
-                {
-                    // Updates the lowest catch rate to this fish's catch rate
-                    lowestCatchRate = currentCatchRate;
-
-                    // Removes any previously stored fish because this fish has a better qualifying catch rate
-                    lowestCatchRateFish.Clear();
-
-                    // Adds this fish as the new best qualifying fish
-                    lowestCatchRateFish.Add(currentFish);
-
-                    // Moves to the next fish in the depth list.
-                    continue;
-                }
-
-                // Checks whether this fish ahs exactly the same catch rate as the current lowest catch rate
-                if (currentCatchRate == lowestCatchRate)
-                {
-                    // Adds this fish to the tie list so that a random fish can be selected later
-                    lowestCatchRateFish.Add(currentFish);
+                    tied.Add(entry.Fish);
                 }
             }
-
-            // Checks whether no fish passed the random roll
-            if (lowestCatchRateFish.Count == 0)
-            {
-                // Returns null because there was no fidh that the player managed to catch
-                return null;
-            }
-
-            // Generates a random whole-number index from the list of tied lowest-catch-rate fish
-            int selectedIndex = Random.Range(0, lowestCatchRateFish.Count);
-
-            // Gets the fish stored at the randomly selected index
-            Fishclass selectedFish = lowestCatchRateFish[selectedIndex];
-
-            // Returns the slected fish to the casting coroutine
-            return selectedFish;
+            return tied.Count == 0 ? null : tied[Random.Range(0, tied.Count)];
         }
 
         // Finds the fish list associated with the depth passed into the casting function

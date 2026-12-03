@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using HookLineNSinker;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -29,6 +31,60 @@ public class FishEncyclopediaController : MonoBehaviour
     public Button nextPageButton;
     private int currentFishIndex;
     private int currentContentsPage;
+    private readonly List<FishInfo> generatedEntries = new List<FishInfo>();
+    private const string CaughtKeyPrefix = "HookLineNSinker.Encyclopedia.Caught.";
+    private bool initialized;
+
+    // Called only after a catch is won, while the instantiated fish still exists.
+    public void RecordCaughtFish(Fishclass fish)
+    {
+        if (fish == null || string.IsNullOrWhiteSpace(fish.title)) return;
+        PlayerPrefs.SetInt(CaughtKeyPrefix + fish.title, 1);
+        PlayerPrefs.Save();
+        AddFishEntry(fish);
+        if (initialized && isActiveAndEnabled && fishListScreen.activeInHierarchy)
+            DisplayContentsPage();
+    }
+
+    private void RestoreCaughtFish()
+    {
+        GameObject systemObject = GameObject.Find("MainSystem");
+        CastingFunction casting = systemObject != null ? systemObject.GetComponent<CastingFunction>() : null;
+        if (casting == null)
+        {
+            Debug.LogWarning("Encyclopedia could not find the casting system to restore caught fish.");
+            return;
+        }
+        foreach (Fishclass fish in casting.GetConfiguredFish())
+        {
+            if (!string.IsNullOrWhiteSpace(fish.title) && PlayerPrefs.GetInt(CaughtKeyPrefix + fish.title, 0) == 1)
+                AddFishEntry(fish);
+        }
+    }
+
+    private void AddFishEntry(Fishclass fish)
+    {
+        if (fishes == null) fishes = new FishInfo[0];
+        foreach (FishInfo existing in fishes)
+            if (existing != null && existing.fishName == fish.title) return;
+
+        FishInfo info = ScriptableObject.CreateInstance<FishInfo>();
+        info.fishName = fish.title;
+        Image sourceImage = fish.GetComponent<Image>();
+        info.fishImage = sourceImage != null ? sourceImage.sprite : null;
+        info.weightText = "Weight: " + fish.weight.ToString("0.##") + " lb";
+        FishFlavor flavor = fish.GetComponent<FishFlavor>();
+        info.description = flavor != null ? flavor.fishFlavor : "";
+        generatedEntries.Add(info);
+        System.Array.Resize(ref fishes, fishes.Length + 1);
+        fishes[fishes.Length - 1] = info;
+    }
+
+    private void OnDestroy()
+    {
+        foreach (FishInfo info in generatedEntries)
+            if (info != null) Destroy(info);
+    }
 
     // This function controlls the number of Fishes allowed on the
     // table of contents list page
@@ -53,6 +109,9 @@ public class FishEncyclopediaController : MonoBehaviour
     // begins on the table of contents instead of a fish data entry.
     private void Start()
     {
+        if (fishes == null) fishes = new FishInfo[0];
+        RestoreCaughtFish();
+        initialized = true;
         currentFishIndex = 0;
         ShowContents();
     }

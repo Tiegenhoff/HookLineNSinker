@@ -23,6 +23,9 @@ public partial class FishingMinigame : MonoBehaviour
 
     //public GameObject fishingLine;
 
+    [Header("Fish silhouette")]
+    [SerializeField] private Color fishShadowColor = new Color(.32f, .32f, .32f, 1f);
+
     public GameObject currentFish; // the current fish gobject
     public int currentDepth; // when the current depth would reach 0 you win. MAX 3400 rn
 
@@ -158,6 +161,15 @@ public partial class FishingMinigame : MonoBehaviour
     public void FishSetup(int depth, GameObject fishObj)
     {
         currentFish = fishObj;
+        Image fishImage = currentFish.GetComponent<Image>();
+        if (fishImage != null)
+        {
+            FishColorSwap shadow = currentFish.GetComponent<FishColorSwap>();
+            if (shadow == null) shadow = currentFish.AddComponent<FishColorSwap>();
+            shadow.SetTargetImage(fishImage);
+            shadow.ChangeColor(fishShadowColor);
+        }
+        else Debug.LogWarning("Caught fish is missing its UI Image; cannot tint its silhouette.");
         currentFish.transform.position += new Vector3(0, depth, 0); // the z is likely to change
         currentFish.SetActive(true);
 

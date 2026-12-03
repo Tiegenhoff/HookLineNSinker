@@ -17,6 +17,8 @@ public class OpenSaysMe : MonoBehaviour
     [Tooltip("Optional color controller for a separate image on the catch popup.")]
     public FishColorSwap rarityColor;
 
+    public MoneySpawn mSpawn;
+
     public void OpenMe(GameObject fishGet)
     {
         fish = fishGet;
@@ -33,6 +35,11 @@ public class OpenSaysMe : MonoBehaviour
         if (rarityColor != null)
             rarityColor.SetFishRarity(fishDetails);
         
+        if (mSpawn != null)
+            mSpawn.SpawnMoney(fishDetails.getmoney());
+        else
+            Debug.LogWarning("OpenSaysMe has no MoneySpawn assigned.");
+
         fishAnimPopup.SetActive(true);
     }
 }
